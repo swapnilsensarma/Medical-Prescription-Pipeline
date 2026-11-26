@@ -2,6 +2,9 @@
 
 An end-to-end image processing and machine learning backend pipeline that extracts text from medical prescriptions using optical character recognition (OCR) and cross-references it with a MySQL database of valid medicines using fuzzy string matching.
 
+## 🖥️ Web Interface Preview
+<img width="1425" height="927" alt="Screenshot 2026-11-26 182544(3)" src="https://github.com/user-attachments/assets/a38fc397-4f3c-4b3d-b4f3-bc7a895fd55f" />
+
 ## 🚀 Features
 * **OCR Extraction:** Uses EasyOCR to read raw text from uploaded prescription images.
 * **Intelligent Matching:** Utilizes RapidFuzz to intelligently match extracted text against a massive database, filtering out noise, artifacts, and irrelevant dosage instructions.
@@ -9,7 +12,7 @@ An end-to-end image processing and machine learning backend pipeline that extrac
 
 ## 🛠️ Prerequisites
 * **Python 3.8+**
-* **MySQL Server** (Running locally)
+* **MySQL Server (Optional — automatically falls back to pharmacy_database_final.csv if MySQL is not running)**
 
 ## ⚙️ Local Setup Instructions
 
@@ -38,6 +41,6 @@ An end-to-end image processing and machine learning backend pipeline that extrac
   `uvicorn main:app --reload`
 * *(Wait for the terminal to print "System Ready..." before sending requests.)*
 
-### 5. Testing the API
-* Open your browser and navigate to: `http://127.0.0.1:8000/docs`
-* Use the provided Swagger UI to upload a test prescription image (e.g., `test_zip.jpg` or `prescription.jpg`) and execute the endpoint to view the extraction response.
+### 5. Testing the Web UI & API
+* Open your browser and navigate to: `http://127.0.0.1:8000`
+* Upload the included sample prescription (`sample_indian_rx.png`) and click **Analyze Prescription** to view extracted medicines, confidence scores, and cost-saving substitutes (or visit `http://127.0.0` for Swagger API docs).
